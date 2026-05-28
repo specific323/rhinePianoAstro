@@ -1,0 +1,438 @@
+---
+import PublicLayout from "@/layouts/PublicLayout.astro";
+import Reveal from "@/components/Reveal.astro";
+import SectionMark from "@/components/SectionMark.astro";
+import Marginalia from "@/components/Marginalia.astro";
+import PortraitPlate from "@/components/PortraitPlate.astro";
+import { CountUp } from "@/components/CountUp";
+import { courses, milestones, site, teachers } from "@/lib/site";
+import { schumann } from "@/lib/schumann";
+import { faqSchema } from "@/lib/schema";
+---
+
+<PublicLayout jsonLd={faqSchema}>
+  <Marginalia chapter="一" pageNo="01" meta="序章 · opening" />
+
+  <!-- ===== HERO ===== -->
+  <section class="relative md:flex md:min-h-[calc(100vh-56px)] md:items-center">
+    <div class="mx-auto grid w-full max-w-[1280px] grid-cols-1 items-center gap-8 px-6 pb-8 pt-2 md:grid-cols-12 md:gap-16 md:px-10 md:py-12">
+      <!-- Left -->
+      <div class="md:col-span-5">
+        <p class="hidden animate-rise text-[11px] uppercase tracking-[0.4em] text-wood/85 md:block [animation-delay:0ms]">
+          est. MMXIV · Pingzhen · Taoyuan
+        </p>
+
+        <div class="animate-rise md:mt-7 [animation-delay:120ms]">
+          <div class="relative inline-flex items-baseline gap-3 text-wood">
+            <span aria-hidden class="pointer-events-none absolute -left-1 -top-5 select-none font-display text-5xl font-light italic leading-none text-wood/[0.18]">I</span>
+            <span class="relative font-display italic text-base">I.</span>
+            <span class="relative text-[11px] uppercase tracking-[0.3em]">序章 · OPENING</span>
+          </div>
+        </div>
+
+        <h1 class="mt-6 animate-rise font-display font-light leading-[1.02] text-deep md:mt-8 [animation-delay:240ms]">
+          <span class="block text-[clamp(112px,28vw,148px)] tracking-tighter md:text-[clamp(72px,10vw,148px)]">萊茵</span>
+          <span class="mt-2 block text-right text-[clamp(20px,4.5vw,32px)] font-normal tracking-wide text-deep/85 md:text-left md:text-[clamp(18px,2.2vw,32px)]">
+            古典鋼琴 · 工作室
+          </span>
+        </h1>
+
+        <div class="mt-8 flex items-center gap-4 animate-rise [animation-delay:380ms]">
+          <div class="h-px w-10 bg-wood/70"></div>
+          <span class="text-[11px] uppercase tracking-[0.4em] text-deep/65">
+            Rhine Classical Music Studio
+          </span>
+        </div>
+
+        <div class="mt-8 animate-rise md:mt-10 [animation-delay:500ms]">
+          <p class="font-serif text-base leading-relaxed text-ink/85 md:text-lg">
+            陪伴孩子，在琴聲裡長大。
+          </p>
+          <p class="mt-4 font-display text-sm italic leading-snug text-deep/65 md:mt-5 md:text-base">
+            «{schumann.hero.de}»{" "}
+            <span class="text-[10px] uppercase tracking-[0.3em] text-wood/80 not-italic">
+              — R. Schumann
+            </span>
+          </p>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 animate-rise md:mt-10 md:gap-x-8 [animation-delay:680ms]">
+          <a
+            href="/contact"
+            class="group inline-flex items-center gap-3 border border-deep px-7 py-3.5 font-serif text-base text-deep transition-colors hover:bg-deep hover:text-cream"
+          >
+            <span>預約試聽</span>
+            <span aria-hidden class="transition-transform group-hover:translate-x-1">→</span>
+          </a>
+          <a href="/teachers" class="link-edge font-serif text-base text-deep/60">
+            認識老師 →
+          </a>
+        </div>
+      </div>
+
+      <!-- Right -->
+      <div class="md:col-span-7">
+        <figure class="animate-rise [animation-delay:200ms]">
+          <div class="relative aspect-[4/3] w-full overflow-hidden bg-sand">
+            <img
+              src="/images/classroom2.webp"
+              alt="萊茵教室：牆上水面鋼琴攝影作品與平台鋼琴"
+              class="absolute inset-0 h-full w-full object-cover"
+              loading="eager"
+            />
+            <div class="pointer-events-none absolute inset-0 bg-cream/8"></div>
+          </div>
+          <figcaption class="mt-4 flex flex-col gap-1 px-1 md:flex-row md:items-baseline md:justify-between md:gap-4">
+            <span class="text-[11px] uppercase tracking-[0.3em] text-wood">
+              Plate Op. I · 教室一隅
+            </span>
+            <span class="font-display italic text-xs text-deep/55">
+              Studio · interior, 2024
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== II. PHILOSOPHY ===== -->
+  <section class="bg-cream border-t border-wood/30">
+    <div class="mx-auto max-w-[1280px] px-6 py-20 md:px-10 md:py-28">
+      <Reveal>
+        <SectionMark num="II" zh="教學理念" en="PHILOSOPHY" />
+      </Reveal>
+
+      <div class="mt-10 grid grid-cols-12 gap-x-0 gap-y-8 md:mt-16 md:gap-14 md:items-center">
+        <Reveal class="col-span-12 flex justify-center md:col-span-4 md:block" delay={120}>
+          <div class="relative aspect-[3/4] w-3/4 overflow-hidden bg-sand md:aspect-[4/5] md:w-full">
+            <img
+              src="/images/kidsinClass.webp"
+              alt="孩子在萊茵教室練琴"
+              class="absolute inset-0 h-full w-full object-cover"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-cream/10"></div>
+          </div>
+        </Reveal>
+
+        <div class="col-span-12 md:col-span-8">
+          <Reveal delay={220}>
+            <blockquote>
+              <p class="display-h text-[clamp(28px,5.5vw,72px)] leading-snug text-deep">
+                「我們不只教技巧，
+                <br />
+                我們陪孩子認識自己。」
+              </p>
+            </blockquote>
+          </Reveal>
+          <Reveal delay={420}>
+            <div class="mt-12 max-w-xl">
+              <p class="font-serif text-lg leading-loose text-ink/80">
+                鋼琴是孩子成長的一條路徑，不是唯一的目標。
+                我們陪伴每位學生在練琴與生活之間，
+                慢慢累積出對自己的理解與耐心 ——
+                希望多年以後，他想起這些下午，會覺得溫暖。
+              </p>
+            </div>
+          </Reveal>
+          <Reveal delay={600}>
+            <div class="mt-12 max-w-xl border-l border-wood/50 pl-6 md:mt-16">
+              <p class="font-display text-base italic text-deep/65">
+                «{schumann.philosophy.de}»
+              </p>
+              <p class="mt-2 font-serif text-base text-ink/75">
+                {schumann.philosophy.zh}
+              </p>
+              <p class="mt-2 text-[10px] uppercase tracking-[0.3em] text-wood/80">
+                {schumann.philosophy.attr}
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== III. COURSES ===== -->
+  <section class="bg-cream border-t border-wood/30">
+    <div class="mx-auto max-w-[1280px] px-6 py-20 md:px-10 md:py-24">
+      <Reveal>
+        <SectionMark num="III" zh="課程" en="CURRICULUM" />
+      </Reveal>
+      <ul class="mt-10 divide-y divide-deep/15 md:mt-16 lg:pl-20">
+        {courses.map((c, i) => (
+          <Reveal as="li" delay={i * 60}>
+            <a
+              href={`/courses#${c.no}`}
+              class="group flex items-baseline gap-4 py-6 transition-all hover:pl-6 md:grid md:grid-cols-12 md:gap-4 md:py-8"
+            >
+              <span class="shrink-0 font-display italic text-wood md:col-span-1">{c.no}</span>
+              <span class="flex-1 font-serif text-xl text-deep md:col-span-7 md:text-3xl">
+                {c.titleZh}
+              </span>
+              <span class="smallcaps hidden text-ink/45 md:col-span-3 md:block">
+                {c.titleEn}
+              </span>
+              <span
+                aria-hidden
+                class="shrink-0 text-deep/60 transition-transform group-hover:translate-x-2 md:col-span-1 md:text-right"
+              >
+                →
+              </span>
+            </a>
+          </Reveal>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== IV. TEACHER ===== -->
+  <section class="bg-sand/45 border-t border-wood/40">
+    <div class="mx-auto max-w-[1280px] px-6 py-20 md:px-10 md:py-28">
+      <Reveal>
+        <SectionMark num="IV" zh="師資" en="FACULTY" />
+      </Reveal>
+      <div class="mt-10 grid grid-cols-1 gap-10 md:mt-16 md:grid-cols-12 md:gap-16 md:items-center">
+        <Reveal class="md:col-span-5" delay={120}>
+          <PortraitPlate
+            nameZh={teachers[0].nameZh}
+            motif={teachers[0].motif}
+            index={0}
+            photo={teachers[0].photo ?? undefined}
+            photoAlt={teachers[0].photoAlt ?? undefined}
+            objectPosition={teachers[0].objectPosition}
+          />
+        </Reveal>
+        <Reveal class="md:col-span-7" delay={240}>
+          <p class="display-h text-3xl leading-snug text-deep md:text-4xl">
+            「{teachers[0].quote}」
+          </p>
+          <p class="mt-10 font-serif text-base leading-loose text-ink/80">
+            {teachers[0].bio}
+          </p>
+          <p class="smallcaps mt-10 text-wood">— {teachers[0].nameEn}</p>
+          <a
+            href="/teachers"
+            class="link-edge smallcaps mt-12 inline-block text-deep"
+          >
+            認識師資 →
+          </a>
+        </Reveal>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== V. MILESTONES ===== -->
+  <section class="bg-cream border-t border-wood/30">
+    <div class="mx-auto max-w-[1280px] px-6 py-20 md:px-10 md:py-24">
+      <Reveal>
+        <SectionMark num="V" zh="記錄" en="MILESTONES" />
+      </Reveal>
+
+      <div class="mt-10 grid grid-cols-3 gap-3 md:mt-12 md:gap-8 lg:pl-20">
+        {milestones.map((m, i) => (
+          <Reveal delay={i * 160}>
+            <div class="flex flex-col items-start">
+              <span class="font-display text-[10px] italic text-wood md:text-xs">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div class="mt-1.5 flex items-baseline md:mt-2">
+                <span class="font-display text-[clamp(32px,9vw,112px)] font-light italic leading-none text-deep">
+                  <CountUp to={m.value} suffix={m.suffix} duration={1800} client:visible />
+                </span>
+                <span class="ml-1 font-serif text-xs text-deep/60 md:ml-2 md:text-lg">{m.unit}</span>
+              </div>
+              <div
+                class="mt-3 h-px w-10 origin-left scale-x-0 bg-wood/70 animate-draw-line md:mt-4 md:w-20"
+                style={`animation-delay: ${i * 160 + 700}ms`}
+              ></div>
+              <span class="mt-2 font-serif text-xs text-ink/70 md:mt-3 md:text-sm">{m.label}</span>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VI. STUDIO LIFE ===== -->
+  <section class="bg-cream border-t border-wood/30">
+    <div class="mx-auto max-w-[1280px] px-6 pb-20 pt-20 md:px-10 md:pb-24 md:pt-24">
+      <Reveal>
+        <SectionMark num="VI" zh="教室日常" en="STUDIO LIFE" />
+      </Reveal>
+
+      <div class="mt-10 grid grid-cols-12 gap-3 md:mt-16 md:gap-5">
+        <Reveal class="col-span-12 md:col-span-8" delay={120}>
+          <div class="relative aspect-[4/3] overflow-hidden bg-sand">
+            <img
+              src="/images/classroom.webp"
+              alt="萊茵教室全景"
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.03]"
+              loading="lazy"
+            />
+            <div class="pointer-events-none absolute inset-0 bg-cream/8"></div>
+          </div>
+        </Reveal>
+        <Reveal class="col-span-12 md:col-span-4" delay={240}>
+          <div class="relative aspect-[4/3] overflow-hidden bg-sand md:aspect-auto md:h-full">
+            <img
+              src="/images/kidsInClass2.webp"
+              alt="課堂時光"
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.03]"
+              loading="lazy"
+            />
+            <div class="pointer-events-none absolute inset-0 bg-cream/8"></div>
+          </div>
+        </Reveal>
+      </div>
+
+      <div class="mt-3 -mx-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:mx-0 md:mt-5 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden">
+        {(
+          [
+            { src: "/images/classroom3.webp", alt: "教室一隅 · Rhine 牆面題字" },
+            { src: "/images/kidsinClass.webp", alt: "孩子練琴側影" },
+            { src: "/images/classroom2.webp", alt: "牆上水面鋼琴攝影作品" },
+          ] as const
+        ).map((img, i) => (
+          <Reveal delay={360 + i * 80} class="w-[78%] shrink-0 snap-start md:w-auto md:shrink">
+            <div class="relative aspect-[4/3] overflow-hidden bg-sand">
+              <img
+                src={img.src}
+                alt={img.alt}
+                class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.03]"
+                loading="lazy"
+              />
+              <div class="pointer-events-none absolute inset-0 bg-cream/8"></div>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+
+      <Reveal delay={700}>
+        <p class="mt-6 text-right font-display text-sm italic text-ink/45">
+          Studio life · Taoyuan, Pingzhen
+        </p>
+      </Reveal>
+    </div>
+  </section>
+
+  <!-- ===== VII. RECITAL ===== -->
+  <section class="bg-cream border-t border-wood/30">
+    <div class="mx-auto max-w-[1280px] px-6 py-20 md:px-10 md:py-24">
+      <Reveal>
+        <SectionMark num="VII" zh="音樂會" en="ANNUAL RECITAL" />
+      </Reveal>
+
+      <div class="mt-10 grid grid-cols-1 gap-10 md:mt-16 md:grid-cols-12 md:gap-12 md:items-center lg:pl-20">
+        <div class="md:col-span-6">
+          <Reveal delay={100}>
+            <p class="display-h text-[clamp(22px,3.6vw,44px)] leading-snug text-deep">
+              每年一次，孩子站上舞台，
+              <br />
+              把這一年說給大家聽。
+            </p>
+          </Reveal>
+          <Reveal delay={260}>
+            <p class="mt-8 font-serif text-base leading-loose text-ink/75 md:mt-10 md:text-lg">
+              從 2014 年開始，我們每年為學生舉辦音樂成果發表會。
+              不是比賽，沒有評分——只是一個讓孩子在家人面前，
+              完整演奏一首屬於自己的曲子的機會。
+              那一刻的笑，就是我們做這一切的理由。
+            </p>
+          </Reveal>
+          <Reveal delay={380}>
+            <a
+              href="/recital"
+              class="link-edge smallcaps mt-10 inline-block text-deep md:mt-12"
+            >
+              了解音樂會 →
+            </a>
+          </Reveal>
+        </div>
+
+        <Reveal class="md:col-span-6" delay={180}>
+          <div class="relative aspect-[4/3] overflow-hidden bg-sand">
+            <img
+              src="/images/recital/2023.webp"
+              alt="2023 萊茵古典鋼琴工作室學生音樂成果發表會"
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.03]"
+              loading="lazy"
+            />
+            <div class="pointer-events-none absolute inset-0 bg-cream/8"></div>
+          </div>
+          <p class="mt-3 text-right font-display text-xs italic text-ink/35">
+            2023 Students' Concert · 中原大學
+          </p>
+        </Reveal>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VIII. CLOSING ===== -->
+  <section class="relative bg-sand/45 border-t border-wood/40">
+    <div class="mx-auto max-w-[1280px] px-6 pb-20 pt-20 md:px-10 md:pb-24 md:pt-32">
+
+      <Reveal>
+        <div class="flex justify-center">
+          <div class="relative inline-flex items-baseline gap-3 text-wood">
+            <span aria-hidden class="pointer-events-none absolute -left-1 -top-5 select-none font-display text-5xl font-light italic leading-none text-wood/[0.18]">VIII</span>
+            <span class="relative font-display italic text-base">VIII.</span>
+            <span class="relative text-[11px] uppercase tracking-[0.3em]">招呼 · INVITATION</span>
+          </div>
+        </div>
+      </Reveal>
+
+      <Reveal delay={120}>
+        <p class="mt-8 text-center font-display text-sm italic tracking-wide text-deep/55 md:mt-10">
+          — A small note to parents —
+        </p>
+      </Reveal>
+
+      <Reveal delay={260}>
+        <p class="display-h mt-8 text-center text-[clamp(32px,6vw,76px)] leading-snug text-deep md:mt-10">
+          想為孩子，找一位
+          <br />
+          願意慢慢陪伴的老師嗎？
+        </p>
+      </Reveal>
+
+      <Reveal delay={420}>
+        <div class="mx-auto mt-8 max-w-xl md:mt-12">
+          <p class="text-center font-serif text-base leading-loose text-ink/75 md:text-lg">
+            試聽課免費，我們不會推銷。
+            <br class="hidden md:inline" />
+            第一次見面，從一杯茶、一張琴譜、一段對話開始。
+          </p>
+        </div>
+      </Reveal>
+
+      <Reveal delay={560}>
+        <div class="mt-10 flex flex-col items-center gap-4 md:mt-14 md:flex-row md:justify-center md:gap-10">
+          <a
+            href="/contact"
+            class="group inline-flex items-center gap-3 border border-deep px-8 py-3.5 font-serif text-base text-deep transition-colors hover:bg-deep hover:text-cream"
+          >
+            <span>預約一堂課</span>
+            <span aria-hidden class="transition-transform group-hover:translate-x-1">→</span>
+          </a>
+          <a
+            href="/contact"
+            class="link-edge font-serif text-base text-deep/65"
+          >
+            或寫封信告訴我們你的孩子
+          </a>
+        </div>
+      </Reveal>
+
+      <Reveal delay={720}>
+        <div class="mt-14 flex items-center justify-center gap-6 md:mt-20">
+          <div class="h-px w-12 bg-wood/60"></div>
+          <p class="text-[10px] uppercase tracking-[0.4em] text-wood">
+            萊茵 · 桃園平鎮 · est. mmxiv
+          </p>
+          <div class="h-px w-12 bg-wood/60"></div>
+        </div>
+      </Reveal>
+    </div>
+  </section>
+</PublicLayout>

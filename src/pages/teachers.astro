@@ -1,0 +1,113 @@
+---
+import PublicLayout from "@/layouts/PublicLayout.astro";
+import PageHero from "@/components/PageHero.astro";
+import Reveal from "@/components/Reveal.astro";
+import Marginalia from "@/components/Marginalia.astro";
+import PortraitPlate from "@/components/PortraitPlate.astro";
+import { teachersSchema, breadcrumbSchema } from "@/lib/schema";
+import { teachers } from "@/lib/site";
+
+const SITE_URL = import.meta.env.SITE ?? "https://rhinepiano.com";
+const ROMAN = ["i", "ii", "iii", "iv", "v"];
+---
+
+<PublicLayout
+  title="師資介紹"
+  description="萊茵古典鋼琴工作室師資 — 輔仁大學音樂研究所背景，擅長個別課、幼兒音樂與檢定升學輔導。"
+  canonical="/teachers"
+  jsonLd={[...teachersSchema, breadcrumbSchema([
+    { name: "首頁", url: SITE_URL },
+    { name: "師資介紹", url: `${SITE_URL}/teachers` },
+  ])]}
+>
+  <Marginalia chapter="三" pageNo="03" meta="師資 · faculty" />
+
+  <PageHero
+    num="三"
+    numRoman="III"
+    zh="師資"
+    en="FACULTY"
+    subtitle="The People Behind the Music"
+    kicker="鋼琴 · 聲樂 · 基礎樂理"
+  />
+
+  <article class="mx-auto max-w-[1280px] px-6 pb-12 pt-8 md:px-10 md:pb-16 md:pt-10">
+    <div class="space-y-20 md:space-y-32">
+      {teachers.map((t, i) => (
+        <Reveal delay={80} as="section">
+          <div class="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-12">
+            <div class="md:col-span-5">
+              <PortraitPlate
+                nameZh={t.nameZh}
+                motif={t.motif}
+                index={i}
+                photo={t.photo ?? undefined}
+                photoAlt={t.photoAlt ?? undefined}
+                objectPosition={t.objectPosition}
+              />
+              <p class="smallcaps mt-4 text-ink/55">{t.nameEn}</p>
+            </div>
+
+            <div class="md:col-span-7 md:pt-6">
+              <div class="flex items-baseline gap-4">
+                <span class="font-display text-wood">
+                  三 · <span class="italic">{ROMAN[i]}</span>
+                </span>
+                <div class="h-px flex-1 bg-deep/20"></div>
+                <span class="smallcaps text-ink/55">{t.title}</span>
+              </div>
+
+              {t.founder && (
+                <span class="mt-8 inline-flex items-center border border-deep/30 px-2.5 py-0.5 font-sans text-[10px] tracking-[0.2em] text-deep/60 uppercase">
+                  Studio Founder
+                </span>
+              )}
+              <h2 class={`display-h text-5xl text-deep md:text-6xl ${t.founder ? "mt-3" : "mt-8"}`}>{t.nameZh}</h2>
+              <p class="mt-2 font-serif text-base text-ink/55">{t.degree}</p>
+
+              <p class="mt-8 font-serif text-lg leading-loose text-ink/80">{t.bio}</p>
+
+              <blockquote class="mt-10 border-l-2 border-wood/60 pl-6 font-display text-2xl text-deep">
+                「{t.quote}」
+              </blockquote>
+            </div>
+          </div>
+        </Reveal>
+      ))}
+    </div>
+
+    <Reveal>
+      <div class="relative mt-14 overflow-hidden text-center md:mt-20">
+        <div class="flex items-center justify-center gap-3 pt-2">
+          <div class="h-px w-12 bg-wood/35"></div>
+          <span class="font-display text-xs italic text-wood/50">ℛ</span>
+          <div class="h-px w-12 bg-wood/35"></div>
+        </div>
+
+        <span
+          aria-hidden
+          class="pointer-events-none absolute inset-x-0 top-6 select-none font-display text-[9rem] leading-none text-deep/[0.045] md:text-[12rem]"
+        >
+          · · ·
+        </span>
+
+        <div class="relative z-10 py-8 md:py-10">
+          <p class="font-display text-[10px] tracking-[0.4em] text-wood/65 uppercase">
+            Guest Faculty · 客座師資
+          </p>
+          <p class="mt-4 font-display text-3xl font-light italic text-deep/50 md:text-4xl">
+            工作室另有多位客座老師
+          </p>
+          <p class="mx-auto mt-4 max-w-sm font-serif text-sm leading-relaxed text-ink/45">
+            小提琴、音樂鑑賞、幼兒音樂等課程<br />
+            由各科客座師資協同授課
+          </p>
+          <p class="mt-6 text-[11px] uppercase tracking-[0.25em] text-wood/50">
+            歡迎來電詢問目前師資陣容
+          </p>
+          <div class="mx-auto mt-8 h-px w-10 bg-wood/35"></div>
+        </div>
+      </div>
+    </Reveal>
+  </article>
+</PublicLayout>

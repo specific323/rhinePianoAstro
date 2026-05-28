@@ -1,0 +1,105 @@
+---
+import { Navbar } from "@/components/Navbar";
+import { ScrollProgress } from "@/components/ScrollProgress";
+import Footer from "@/components/Footer.astro";
+import { localBusinessSchema } from "@/lib/schema";
+import "@/styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  jsonLd?: object | object[];
+}
+
+const {
+  title,
+  description = "桃園市平鎮區的古典鋼琴教學工作室。陪伴孩子，在琴聲裡長大。古典鋼琴個別課、繪本音樂律動、音樂與手作、比賽與檢定輔導。",
+  canonical,
+  jsonLd,
+} = Astro.props;
+
+const siteTitle = "萊茵古典鋼琴工作室 Rhine Classical Music Studio";
+const pageTitle = title ? `${title} · 萊茵古典鋼琴工作室` : siteTitle;
+const siteUrl = Astro.site ?? new URL("https://rhinepiano.com");
+const canonicalUrl = canonical ? new URL(canonical, siteUrl).href : Astro.url.href;
+const pathname = Astro.url.pathname;
+
+const allJsonLd = [
+  localBusinessSchema,
+  ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []),
+];
+---
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{pageTitle}</title>
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" href="/icon.png" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Noto+Serif+TC:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title ?? siteTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="萊茵古典鋼琴工作室" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- JSON-LD -->
+    {allJsonLd.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body>
+    <div class="paper-grain min-h-screen bg-cream text-ink">
+      <ScrollProgress client:load />
+      <Navbar pathname={pathname} client:load />
+      <main class="relative z-[2] pt-14">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+
+    <!-- Reveal IntersectionObserver script -->
+    <script>
+      function initReveal() {
+        const els = document.querySelectorAll<HTMLElement>('[data-shown]');
+        if (!els.length) return;
+
+        if (typeof IntersectionObserver === 'undefined') {
+          els.forEach(el => el.setAttribute('data-shown', 'true'));
+          return;
+        }
+
+        const ob = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                (e.target as HTMLElement).setAttribute('data-shown', 'true');
+                ob.unobserve(e.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -10% 0px', threshold: 0.05 },
+        );
+
+        els.forEach(el => ob.observe(el));
+      }
+
+      document.addEventListener('DOMContentLoaded', initReveal);
+    </script>
+  </body>
+</html>

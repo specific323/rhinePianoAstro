@@ -1,0 +1,125 @@
+---
+import PublicLayout from "@/layouts/PublicLayout.astro";
+import PageHero from "@/components/PageHero.astro";
+import Reveal from "@/components/Reveal.astro";
+import Marginalia from "@/components/Marginalia.astro";
+import { schumann } from "@/lib/schumann";
+import { breadcrumbSchema } from "@/lib/schema";
+
+const SITE_URL = import.meta.env.SITE ?? "https://rhinepiano.com";
+---
+
+<PublicLayout
+  title="關於我們"
+  description="萊茵古典鋼琴工作室位於桃園市平鎮區。輔仁大學音樂研究所師資，以陪伴、紀錄、成長三個關鍵詞，記錄每位孩子學琴的過程。"
+  canonical="/about"
+  jsonLd={breadcrumbSchema([
+    { name: "首頁", url: SITE_URL },
+    { name: "關於我們", url: `${SITE_URL}/about` },
+  ])}
+>
+  <Marginalia chapter="二" pageNo="02" meta="關於萊茵 · about" />
+
+  <PageHero
+    num="二"
+    numRoman="II"
+    zh="關於萊茵"
+    en="ABOUT THE STUDIO"
+    subtitle="A Studio in the Reflection"
+    kicker="桃園 · 平鎮 · est. mmxiv"
+  />
+
+  <article class="mx-auto max-w-[1280px] px-6 pb-24 pt-8 md:px-10 md:pb-40 md:pt-10">
+    <Reveal class="block">
+      <div class="essay col-essay mx-auto mt-6 font-serif text-[17px] leading-[1.95] text-ink/85 md:mt-10">
+        <p>
+          萊茵古典工作室是一個小小的、陪伴孩子們慢慢長大的地方。它位於桃園市平鎮區一個充滿人煙氣息且書香味濃厚的學區街道旁。工作室有兩架平台鋼琴、兩架直立式鋼琴分別座落於琴房內，原木桌、書牆、以及掛在牆上那張鋼琴倒映於水面的拼圖畫作⋯⋯空氣中充滿怡人的香氣與溫度。
+        </p>
+
+        <aside class="my-14 border-l border-wood/55 pl-6 md:-ml-12 md:pl-8">
+          <p class="text-[10px] uppercase tracking-[0.3em] text-wood">
+            關於名字 · A note on the name
+          </p>
+          <p class="mt-4 font-serif text-base leading-loose text-ink/85">
+            {schumann.rhineStory.full}
+          </p>
+        </aside>
+
+        <figure class="my-14 md:-mr-32">
+          <blockquote class="font-display text-3xl italic leading-snug text-deep md:text-4xl">
+            "A studio should feel like a quiet shore <br />
+            where music returns home."
+          </blockquote>
+        </figure>
+
+        <figure class="my-14 md:-mx-32">
+          <div class="relative aspect-[5/4] w-full overflow-hidden bg-sand">
+            <img
+              src="/images/classroom2.webp"
+              alt="萊茵教室一角，牆上的水面鋼琴攝影作品"
+              class="absolute inset-0 h-full w-full object-cover"
+              loading="lazy"
+            />
+            <div class="pointer-events-none absolute inset-0 bg-cream/10"></div>
+          </div>
+          <figcaption class="mt-3 text-right font-display text-sm text-ink/55">
+            牆上的水面鋼琴 —— 萊茵的靈魂
+          </figcaption>
+        </figure>
+
+        <p>
+          牆上那張水面鋼琴的照片，是萊茵的靈魂。那是一架被放置在湖邊的鋼琴，
+          天光在水面上微微晃動，琴身倒影著雲。每當孩子坐下練琴，我總希望，他能像看著那張照片一樣，
+          看見自己 —— 一個正在認真生活、認真聆聽的自己。
+        </p>
+
+        <p>
+          我們的教學圍繞著三個關鍵字：
+          <span class="font-medium text-deep">陪伴</span>、
+          <span class="font-medium text-deep">紀錄</span>、
+          <span class="font-medium text-deep">成長</span>。
+          我們不急著追求快速的「進度」，因為孩子學琴的路很長，
+          重要的不是這個月學了什麼曲子，而是十年後他怎麼回想這些練琴的下午。
+        </p>
+
+        <figure class="my-16 text-center">
+          <blockquote class="display-h text-3xl leading-snug text-deep md:text-4xl">
+            「我在意每一位孩子的
+            <br />
+            眼睛是否亮著。」
+          </blockquote>
+        </figure>
+
+        <p>
+          除了個別課，我們也開設繪本音樂律動、音樂與手作課程，給更小的孩子一個友善的、
+          沒有壓力的音樂起點。每年的師生發表會、家庭音樂分享日，是我們最珍惜的時刻 ——
+          那是一群家長、孩子、老師圍繞著音樂的小小社群。
+        </p>
+
+        <figure class="my-14 md:-mx-32">
+          <div class="relative aspect-[4/3] w-full overflow-hidden bg-sand">
+            <img
+              src="/images/classroom3.webp"
+              alt="教室一角：直立鋼琴、原木桌椅、牆上 Rhine Classical Music Studio 題字"
+              class="absolute inset-0 h-full w-full object-cover"
+              loading="lazy"
+            />
+            <div class="pointer-events-none absolute inset-0 bg-cream/10"></div>
+          </div>
+          <figcaption class="mt-3 text-right font-display text-sm text-ink/55">
+            小教室一隅
+          </figcaption>
+        </figure>
+
+        <p>
+          如果你的孩子正在尋找一位耐心的老師，或者你自己曾經想學琴卻一直沒有開始，
+          歡迎到萊茵坐坐。我們不一定要從第一堂課就上得很完美，
+          我們可以從一杯茶、一張琴譜、一段對話開始。
+        </p>
+
+        <div class="mt-16 h-px w-20 bg-deep/40"></div>
+        <p class="mt-6 font-display text-xl text-deep">— 萊茵，寫於某個練琴充滿陽光與咖啡香的午後</p>
+      </div>
+    </Reveal>
+  </article>
+</PublicLayout>

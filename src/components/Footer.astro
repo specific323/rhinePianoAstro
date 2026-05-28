@@ -1,0 +1,90 @@
+---
+import { site, nav } from "@/lib/site";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="relative border-t border-deep/15 bg-sand/45">
+  <div class="mx-auto grid max-w-[1280px] gap-8 px-6 pb-8 pt-10 md:grid-cols-3 md:gap-10 md:px-10 md:pt-10 md:pb-6">
+
+    <!-- 欄 1：地址 -->
+    <div class="space-y-2">
+      <p class="font-serif text-sm leading-relaxed text-ink/80">
+        {site.address.line1}<br />{site.address.line2}
+      </p>
+      <a
+        href={`tel:${site.phone.replace(/\s/g, "")}`}
+        class="block font-display italic text-sm text-deep/70 transition-colors hover:text-wood"
+      >
+        {site.phone}
+      </a>
+      <a
+        href={site.address.mapsUrl}
+        target="_blank"
+        rel="noreferrer"
+        class="link-edge smallcaps inline-block text-xs text-deep/60"
+      >
+        Google Maps →
+      </a>
+    </div>
+
+    <!-- 欄 2：Email -->
+    <div class="space-y-2">
+      <a
+        href={`mailto:${site.email}`}
+        class="block font-display italic text-sm text-deep/70 transition-colors hover:text-wood"
+      >
+        {site.email}
+      </a>
+      <p class="font-serif text-sm leading-relaxed text-ink/55">
+        來信告訴我們孩子幾歲、想學什麼樣的音樂，就行。<br />
+        48 小時內回信。
+      </p>
+    </div>
+
+    <!-- 欄 3：頁面索引 -->
+    <div class="hidden md:grid md:grid-cols-2 md:gap-x-4 md:gap-y-2 md:content-start">
+      {nav.map((n) => (
+        <a
+          href={n.href}
+          class="group flex items-baseline gap-2 transition hover:text-deep"
+        >
+          <span class="font-display text-[11px] italic text-wood/50 transition group-hover:text-wood">
+            {n.op} —
+          </span>
+          <span class="font-serif text-sm text-ink/70">
+            {n.label}
+          </span>
+        </a>
+      ))}
+    </div>
+
+  </div>
+
+  <!-- 版權列 -->
+  <div class="border-t border-deep/12">
+    <div class="mx-auto flex max-w-[1280px] flex-col gap-3 px-6 py-5 md:flex-row md:items-center md:justify-between md:px-10 md:py-6">
+      <div class="flex items-center gap-3">
+        <img
+          src="/images/newLogo.webp"
+          alt={site.nameZh}
+          width={60}
+          height={60}
+          class="rounded-full mix-blend-multiply"
+          loading="lazy"
+        />
+        <div class="flex flex-col gap-0.5">
+          <span class="font-display text-sm text-deep/60">
+            <span class="italic">est. 2014</span> · 桃園 · 平鎮
+          </span>
+          <span class="text-[10px] uppercase tracking-[0.3em] text-wood/75">
+            im Geiste von R. Schumann
+          </span>
+        </div>
+      </div>
+      <span class="text-[10px] uppercase tracking-[0.3em] text-deep/45">
+        © {year} {site.nameEn} · all rights reserved
+      </span>
+    </div>
+  </div>
+</footer>

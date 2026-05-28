@@ -1,0 +1,110 @@
+---
+import type { TeacherMotif } from "@/lib/site";
+
+interface Props {
+  nameZh: string;
+  motif: TeacherMotif;
+  index: number;
+  photo?: string;
+  photoAlt?: string;
+  objectPosition?: "center" | "left" | "right" | "top" | "bottom";
+}
+
+const {
+  nameZh,
+  motif: _motif,
+  index,
+  photo,
+  photoAlt,
+  objectPosition = "center",
+} = Astro.props;
+
+const positionMap: Record<string, string> = {
+  center: "object-center",
+  left: "object-left",
+  right: "object-right",
+  top: "object-top",
+  bottom: "object-bottom",
+};
+const posClass = positionMap[objectPosition] ?? "object-center";
+const roman = (["i", "ii", "iii", "iv", "v"][index] ?? "i");
+---
+
+{photo ? (
+  <div class="relative aspect-[4/3] w-full overflow-hidden bg-sand md:aspect-[4/5]">
+    <img
+      src={photo}
+      alt={photoAlt ?? nameZh}
+      class={`absolute inset-0 h-full w-full object-cover ${posClass}`}
+      loading="lazy"
+    />
+    <div class="absolute inset-0 bg-cream/12"></div>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-deep/30"></div>
+
+    <div class="absolute left-6 top-6">
+      <span class="font-display text-base italic text-cream/95 mix-blend-difference">
+        {String(index + 1).padStart(2, "0")}
+      </span>
+    </div>
+    <div class="absolute bottom-5 left-6">
+      <span class="text-[10px] uppercase tracking-[0.3em] text-cream/95 mix-blend-difference">
+        portrait · {roman}
+      </span>
+    </div>
+    <div class="absolute bottom-5 right-6">
+      <span class="text-[10px] uppercase tracking-[0.3em] text-cream/95 mix-blend-difference">
+        rhine no. {String(index + 1).padStart(2, "0")}
+      </span>
+    </div>
+
+    <svg
+      aria-hidden
+      class="pointer-events-none absolute inset-0 h-full w-full mix-blend-multiply opacity-[0.03]"
+    >
+      <filter id={`portrait-grain-${index}`}>
+        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <rect width="100%" height="100%" filter={`url(#portrait-grain-${index})`} />
+    </svg>
+  </div>
+) : (
+  <div class="relative aspect-[4/3] w-full overflow-hidden bg-cream md:aspect-[4/5]">
+    <div class="absolute inset-x-12 top-[58%] h-px bg-deep/25"></div>
+
+    <div class="absolute inset-x-0 top-[55%] -translate-y-1/2 px-10">
+      <div class="font-display text-[clamp(72px,11vw,128px)] font-light leading-none tracking-tight text-deep">
+        {nameZh}
+      </div>
+    </div>
+
+    <div class="absolute left-6 top-6">
+      <span class="font-display text-base italic text-wood">
+        {String(index + 1).padStart(2, "0")}
+      </span>
+    </div>
+    <div class="absolute bottom-6 left-6">
+      <span class="text-[10px] uppercase tracking-[0.3em] text-deep/45">
+        portrait · {roman}
+      </span>
+    </div>
+    <div class="absolute bottom-6 right-6">
+      <span class="text-[10px] uppercase tracking-[0.3em] text-deep/45">
+        rhine no. {String(index + 1).padStart(2, "0")}
+      </span>
+    </div>
+
+    <svg
+      aria-hidden
+      class="pointer-events-none absolute inset-0 h-full w-full mix-blend-multiply opacity-[0.03]"
+    >
+      <filter id={`portrait-grain-${index}`}>
+        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <rect width="100%" height="100%" filter={`url(#portrait-grain-${index})`} />
+    </svg>
+
+    <div class="absolute inset-0 border border-deep/12"></div>
+  </div>
+)}

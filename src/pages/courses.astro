@@ -1,0 +1,75 @@
+---
+import PublicLayout from "@/layouts/PublicLayout.astro";
+import PageHero from "@/components/PageHero.astro";
+import Reveal from "@/components/Reveal.astro";
+import Marginalia from "@/components/Marginalia.astro";
+import { coursesSchema, breadcrumbSchema } from "@/lib/schema";
+import { courses } from "@/lib/site";
+
+const SITE_URL = import.meta.env.SITE ?? "https://rhinepiano.com";
+---
+
+<PublicLayout
+  title="課程項目"
+  description="萊茵古典鋼琴工作室課程：古典鋼琴教學、小提琴教學、音樂鑑賞、音樂與手作。"
+  canonical="/courses"
+  jsonLd={[coursesSchema, breadcrumbSchema([
+    { name: "首頁", url: SITE_URL },
+    { name: "課程項目", url: `${SITE_URL}/courses` },
+  ])]}
+>
+  <Marginalia chapter="四" pageNo="04" meta="課程 · curriculum" />
+
+  <PageHero
+    num="四"
+    numRoman="IV"
+    zh="課程"
+    en="CURRICULUM"
+    subtitle="Four Strands"
+    kicker="鋼琴 · 小提琴 · 音樂鑑賞 · 手作"
+  />
+
+  <article class="mx-auto max-w-[1280px] px-6 pb-24 pt-8 md:px-10 md:pb-40 md:pt-10">
+    <div class="space-y-14 md:space-y-20 lg:pl-20">
+      {courses.map((c, i) => (
+        <Reveal as="section" delay={i * 80}>
+          <div
+            id={c.no}
+            class="scroll-offset border-t border-wood/40 pt-10"
+          >
+            <div class="grid grid-cols-1 gap-8 md:grid-cols-12">
+              <div class="md:col-span-1">
+                <span class="font-display text-4xl italic text-wood">{c.no}</span>
+              </div>
+
+              <div class="md:col-span-7">
+                <h2 class="display-h text-4xl text-deep md:text-5xl">{c.titleZh}</h2>
+                <p class="smallcaps mt-3 text-ink/55">{c.titleEn}</p>
+                <p class="mt-8 font-serif text-lg leading-loose text-ink/85">
+                  {c.body}
+                </p>
+              </div>
+
+              <div class="md:col-span-4 md:pt-2">
+                <dl class="space-y-4">
+                  {c.meta.map(([k, v]) => (
+                    <div class="grid grid-cols-3 gap-3 border-b border-deep/10 pb-3">
+                      <dt class="smallcaps col-span-1 text-wood">{k}</dt>
+                      <dd class="col-span-2 font-serif text-sm text-ink/85">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      ))}
+    </div>
+
+    <Reveal>
+      <p class="mt-20 font-serif text-ink/55">
+        * 學費依課程與堂數而定，歡迎來電 / 來信洽詢。
+      </p>
+    </Reveal>
+  </article>
+</PublicLayout>

@@ -1,0 +1,39 @@
+---
+interface Props {
+  chapter: string;
+  pageNo: string;
+  meta?: string;
+}
+const { chapter, pageNo, meta } = Astro.props;
+---
+
+<aside
+  aria-hidden
+  class="pointer-events-none fixed left-4 top-1/2 z-20 hidden -translate-y-1/2 lg:flex lg:flex-col lg:items-center lg:gap-7"
+>
+  <div class="flex flex-col items-center gap-1.5">
+    <span class="font-display text-2xl text-wood">第 {chapter} 章</span>
+    <div class="h-10 w-px bg-wood/45"></div>
+    <span class="smallcaps text-[9px] text-deep/55">page {pageNo}</span>
+  </div>
+
+  {meta && (
+    <div
+      class="smallcaps text-[10px] tracking-[0.4em] text-deep/45"
+      style="writing-mode: vertical-rl"
+    >
+      {meta}
+    </div>
+  )}
+
+  <div class="flex flex-col items-center gap-1.5">
+    <span
+      class="font-display text-[11px] italic text-wood/85"
+      style="writing-mode: vertical-rl"
+    >
+      est. 2014
+    </span>
+    <div class="h-6 w-px bg-wood/30"></div>
+    <span class="smallcaps text-[9px] text-deep/40">平鎮</span>
+  </div>
+</aside>

@@ -1,0 +1,21 @@
+---
+interface Props {
+  num: string;
+  zh: string;
+  en: string;
+}
+const { num, zh, en } = Astro.props;
+---
+
+<div class="relative inline-flex items-baseline gap-3 text-wood">
+  <span
+    aria-hidden
+    class="pointer-events-none absolute -left-1 -top-5 select-none font-display text-5xl font-light italic leading-none text-wood/[0.18]"
+  >
+    {num}
+  </span>
+  <span class="relative font-display italic text-base">{num}.</span>
+  <span class="relative text-[11px] uppercase tracking-[0.3em]">
+    {zh} · {en}
+  </span>
+</div>

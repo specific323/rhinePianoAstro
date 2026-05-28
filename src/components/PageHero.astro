@@ -1,0 +1,59 @@
+---
+import Reveal from "./Reveal.astro";
+
+interface Props {
+  num: string;
+  numRoman: string;
+  zh: string;
+  en: string;
+  subtitle?: string;
+  kicker?: string;
+}
+const { num: _num, numRoman, zh, en, subtitle, kicker } = Astro.props;
+---
+
+<section class="relative bg-sand/25">
+  <div class="mx-auto max-w-[1280px] px-6 pb-8 pt-10 md:px-10 md:pb-10 md:pt-14">
+
+    {kicker && (
+      <Reveal>
+        <p class="mb-5 text-[10px] uppercase tracking-[0.4em] text-wood/70">
+          {kicker}
+        </p>
+      </Reveal>
+    )}
+
+    <div class="relative">
+      <Reveal>
+        <div>
+          <h1 class="display-h text-[clamp(36px,5.5vw,72px)] text-deep">
+            {zh}
+          </h1>
+          {en && (
+            <p class="mt-1 text-[11px] uppercase tracking-[0.3em] text-ink/35">
+              {en}
+            </p>
+          )}
+          {subtitle && (
+            <p class="mt-3 font-display text-base italic text-ink/50">
+              {subtitle}
+            </p>
+          )}
+        </div>
+      </Reveal>
+
+      <div
+        aria-hidden
+        class="pointer-events-none absolute right-6 top-1/2 hidden -translate-y-1/2 select-none md:block"
+      >
+        <span
+          class="font-display font-light italic leading-none text-wood/[0.10]"
+          style={`font-size: clamp(100px, 16vw, 200px)`}
+        >
+          {numRoman}
+        </span>
+      </div>
+    </div>
+
+  </div>
+</section>

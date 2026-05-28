@@ -1,0 +1,186 @@
+---
+import PublicLayout from "@/layouts/PublicLayout.astro";
+import PageHero from "@/components/PageHero.astro";
+import Reveal from "@/components/Reveal.astro";
+import Marginalia from "@/components/Marginalia.astro";
+import { RecitalCarousel } from "@/components/RecitalCarousel";
+import { site } from "@/lib/site";
+import { breadcrumbSchema } from "@/lib/schema";
+
+const SITE_URL = import.meta.env.SITE ?? "https://rhinepiano.com";
+
+const photos = [
+  {
+    year: "2025",
+    images: [
+      { src: "/images/recital/2025-1.webp", alt: "2025 萊茵音樂會 · 頒獎典禮" },
+      { src: "/images/recital/2025-2.webp", alt: "2025 萊茵音樂會 · 勤學獎" },
+      { src: "/images/recital/2025-3.webp", alt: "2025 萊茵音樂會 · 最佳潛力獎" },
+    ],
+  },
+  {
+    year: "2022 — 2024",
+    images: [
+      { src: "/images/recital/2024.webp", alt: "2024 萊茵音樂成果發表會" },
+      { src: "/images/recital/2023.webp", alt: "2023 萊茵音樂成果發表會" },
+      { src: "/images/recital/2022Recital.webp", alt: "2022 萊茵音樂成果發表會" },
+    ],
+  },
+] as const;
+---
+
+<PublicLayout
+  title="音樂會"
+  description="萊茵古典鋼琴工作室每年舉辦學生音樂成果發表會，是孩子們站上舞台、展現自己的重要時刻。"
+  canonical="/recital"
+  jsonLd={breadcrumbSchema([
+    { name: "首頁", url: SITE_URL },
+    { name: "音樂會", url: `${SITE_URL}/recital` },
+  ])}
+>
+  <Marginalia chapter="五" pageNo="05" meta="音樂會 · recital" />
+
+  <PageHero
+    num="五"
+    numRoman="V"
+    zh="音樂會"
+    en="ANNUAL RECITAL"
+    subtitle="每年一次，孩子的舞台"
+    kicker="Student Recital · since 2014"
+  />
+
+  <!-- 1. 開場引言 -->
+  <section class="bg-cream">
+    <div class="mx-auto max-w-[1280px] px-6 py-16 md:px-10 md:py-20 lg:pl-40">
+      <Reveal>
+        <p class="display-h text-[clamp(26px,4.5vw,56px)] leading-snug text-deep">
+          一年一度，孩子站上舞台，
+          <br />
+          把這一年的練習說給大家聽。
+        </p>
+      </Reveal>
+      <Reveal delay={180}>
+        <p class="mt-8 max-w-xl font-serif text-lg leading-loose text-ink/75">
+          從 2014 年開始，萊茵每年為學生舉辦音樂成果發表會。
+          這不是比賽，沒有評分——只是一個讓孩子在家人面前，
+          完整演奏一首屬於自己的曲子的機會。
+        </p>
+      </Reveal>
+    </div>
+  </section>
+
+  <!-- 2. 歷年照片 -->
+  <section class="border-t border-wood/20 bg-cream">
+    <div class="mx-auto max-w-[1280px] px-6 pb-16 pt-12 md:px-10 md:pb-20 md:pt-16">
+      {photos.map((group, gi) => (
+        <div class={gi > 0 ? "mt-8 md:mt-12" : ""}>
+          <Reveal>
+            <p class="mb-4 font-display text-sm italic text-deep/40">{group.year}</p>
+          </Reveal>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-3 md:gap-4">
+            {group.images.map((img, i) => (
+              <Reveal delay={i * 80}>
+                <div class="relative aspect-[4/3] overflow-hidden bg-sand">
+                  <img
+                    src={img.src}
+                    alt={img.alt}
+                    class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.03]"
+                    loading="lazy"
+                  />
+                  <div class="pointer-events-none absolute inset-0 bg-cream/8"></div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 3. 三件事 -->
+  <section class="border-t border-wood/20 bg-sand/35">
+    <div class="mx-auto max-w-[1280px] px-6 py-16 md:px-10 md:py-20 lg:pl-20">
+      <Reveal>
+        <p class="mb-12 text-[10px] uppercase tracking-[0.4em] text-wood/60">
+          What the recital means
+        </p>
+      </Reveal>
+      <div class="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
+        {[
+          {
+            num: "一",
+            title: "完整演出一首曲子",
+            body: "不是片段，是從頭到尾——孩子學會把一首曲子說完整，這件事本身就值得被慶祝。",
+          },
+          {
+            num: "二",
+            title: "在家人面前被看見",
+            body: "爸媽、爺奶、兄弟姊妹一起坐在台下，孩子的努力有了最真實的見證人。",
+          },
+          {
+            num: "三",
+            title: "記錄每一年的成長",
+            body: "日後翻出那年的錄影，孩子自己就會看見——那時候的自己是這樣彈琴的。",
+          },
+        ].map((item, i) => (
+          <Reveal delay={i * 120}>
+            <div class="border-t border-wood/25 pt-8">
+              <span class="font-display text-[10px] italic text-wood/50">{item.num}</span>
+              <h3 class="mt-3 font-serif text-xl text-deep">{item.title}</h3>
+              <p class="mt-4 font-serif text-base leading-relaxed text-ink/70">{item.body}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 花絮輪播 -->
+  <section class="border-t border-wood/20 bg-cream">
+    <div class="mx-auto max-w-[1280px] px-6 pb-12 pt-10 md:px-10 md:pb-16 md:pt-14">
+      <Reveal>
+        <p class="mb-6 text-[10px] uppercase tracking-[0.4em] text-wood/60">
+          Photo Gallery · 歷年花絮
+        </p>
+      </Reveal>
+      <div class="mx-auto max-w-5xl">
+        <RecitalCarousel client:visible />
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 引言 + CTA -->
+  <section class="border-t border-wood/20 bg-cream">
+    <div class="mx-auto max-w-[1280px] px-6 py-16 md:px-10 md:py-20 lg:pl-40">
+      <Reveal>
+        <div class="max-w-2xl border-l-2 border-wood/35 pl-8">
+          <blockquote>
+            <p class="font-display text-xl italic leading-relaxed text-deep/75 md:text-2xl">
+              「我見過太多孩子，在台上彈完最後一個音，
+              轉頭找到台下的爸爸媽媽，然後笑起來。
+              那個笑，就是我們做這一切的原因。」
+            </p>
+          </blockquote>
+          <p class="mt-5 text-[11px] uppercase tracking-[0.35em] text-wood">
+            — {site.nameZh} · 創辦教師
+          </p>
+        </div>
+      </Reveal>
+
+      <Reveal delay={160}>
+        <div class="mt-14 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-wood/15 pt-12">
+          <a
+            href="/contact"
+            class="group inline-flex items-center gap-3 border border-deep px-7 py-3.5 font-serif text-base text-deep transition-colors hover:bg-deep hover:text-cream"
+          >
+            <span>預約試聽</span>
+            <span aria-hidden class="transition-transform group-hover:translate-x-1">→</span>
+          </a>
+          <a href="/courses" class="link-edge font-serif text-base text-deep/60">
+            了解課程 →
+          </a>
+        </div>
+      </Reveal>
+    </div>
+  </section>
+</PublicLayout>
